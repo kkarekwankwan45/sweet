@@ -224,7 +224,7 @@ button {
 
 .task-form {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 14px;
 }
 
@@ -244,9 +244,12 @@ button {
 }
 
 .form-group input[type="text"],
-.form-group input[type="datetime-local"],
+.form-group input[type="date"],
+.form-group input[type="time"],
 .form-group select,
-.sort-controls select {
+.sort-controls select,
+.edit-deadline-box input[type="date"],
+.edit-deadline-box input[type="time"] {
   background: var(--bg-main);
   color: var(--text-main);
   border: 1px solid var(--border-color);
@@ -256,8 +259,17 @@ button {
   font-size: 0.92rem;
 }
 
+.form-group input[type="date"],
+.form-group input[type="time"],
+.edit-deadline-box input[type="date"],
+.edit-deadline-box input[type="time"] {
+  color-scheme: dark;
+  cursor: pointer;
+}
+
 .form-group input:focus,
-.form-group select:focus {
+.form-group select:focus,
+.edit-deadline-box input:focus {
   outline: none;
   border-color: var(--chill);
 }
@@ -265,6 +277,28 @@ button {
 .form-group input[type="range"] {
   accent-color: var(--chill);
   margin-top: 8px;
+}
+
+.quick-dates {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.btn-quick {
+  background: var(--bg-main);
+  color: var(--chill);
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  border-radius: 999px;
+}
+
+.btn-quick:hover {
+  background: rgba(34, 211, 238, 0.15);
 }
 
 .btn-add {
@@ -447,7 +481,20 @@ button {
 
 .card-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
+}
+
+.btn-edit {
+  background: rgba(34, 211, 238, 0.12);
+  color: var(--chill);
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  padding: 6px 12px;
+  font-size: 0.82rem;
+}
+
+.btn-edit:hover {
+  background: rgba(34, 211, 238, 0.25);
 }
 
 .btn-done {
@@ -472,6 +519,31 @@ button {
 
 .btn-delete:hover {
   background: rgba(239, 68, 68, 0.25);
+}
+
+.edit-deadline-box {
+  display: none;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-color);
+}
+
+.edit-deadline-box.open {
+  display: flex;
+}
+
+.btn-save-time {
+  background: #2563eb;
+  color: #fff;
+  padding: 8px 14px;
+  font-size: 0.82rem;
+}
+
+.btn-save-time:hover {
+  background: #1d4ed8;
 }
 
 @media (max-width: 720px) {
