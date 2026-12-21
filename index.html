@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LAB CRISIS CENTER — ตัวจัดลำดับความสำคัญงานด่วน</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Prompt:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="sirenBar" class="siren-bar hidden">
+      <span
+        >🚨 EMERGENCY ALERT: ตรวจพบงานระดับไฟไหม้บ้านแล้ว!
+        กรุณาวางมือถือแล้วเปิด IDE เดี๋ยวนี้ 🚨</span
+      >
+    </div>
+
+    <div class="container">
+      <header class="header">
+        <div class="brand">
+          <div class="radar-dot"></div>
+          <div>
+            <h1>LAB CRISIS CONTROL CENTER</h1>
+            <p class="subtitle">
+              ระบบจัดลำดับความวิกฤตงานด่วน แล็บ &amp; โปรเจกต์ใกล้ Deadline
+            </p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button
+            id="soundToggle"
+            class="btn-icon"
+            title="เปิด/ปิดเสียงเอฟเฟกต์"
+          >
+            🔊 เสียง: เปิด
+          </button>
+          <button id="demoBtn" class="btn-secondary">🧪 โหลดงานตัวอย่าง</button>
+        </div>
+      </header>
+
+      <section id="sleepBanner" class="sleep-banner level-chill">
+        <div class="sleep-info">
+          <span class="badge-label">STATUS FORECAST</span>
+          <h2 id="sleepTitle">ระบบพร้อมสแกนความชิบหาย...</h2>
+          <p id="sleepDesc">
+            เพิ่มรายการงานด้านล่าง แล้วกด "จัดลำดับความวิกฤต"
+            เพื่อดูชะตากรรมคืนนี้
+          </p>
+        </div>
+        <div class="sleep-stats">
+          <div class="stat-box">
+            <span class="stat-label">งานค้างทั้งหมด</span>
+            <strong id="totalPending">0</strong>
+          </div>
+          <div class="stat-box danger-text">
+            <span class="stat-label">ระดับไฟไหม้</span>
+            <strong id="fireCount">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel form-panel">
+        <h3 class="panel-title">➕ เพิ่มรายการงาน / แล็บ / การบ้าน</h3>
+        <form id="taskForm" class="task-form">
+          <div class="form-group full-width">
+            <label for="taskTitle">ชื่องาน / โปรเจกต์</label>
+            <input
+              type="text"
+              id="taskTitle"
+              placeholder="เช่น ส่งแล็บ Data Structure, แก้บั๊กโปรเจกต์ก่อนพรีเซนต์..."
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="taskDeadline">กำหนดส่ง (Deadline)</label>
+            <input type="datetime-local" id="taskDeadline" required />
+          </div>
+
+          <div class="form-group">
+            <label for="taskDifficulty">ความโหดของงาน</label>
+            <select id="taskDifficulty">
+              <option value="1">1 - ชิลๆ พอกล้อมแกล้ม</option>
+              <option value="2" selected>2 - ปานกลาง ต้องใช้สมอง</option>
+              <option value="3">3 - โหด ตึงมือ บั๊กเพียบ</option>
+              <option value="4">4 - นรกแตก ทำไม่ทันมีซ่อม</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="taskProgress"
+              >ความคืบหน้าปัจจุบัน: <span id="progressValue">0%</span></label
+            >
+            <input
+              type="range"
+              id="taskProgress"
+              min="0"
+              max="100"
+              step="5"
+              value="0"
+            />
+          </div>
+
+          <div class="form-actions full-width">
+            <button type="submit" class="btn-add">เพิ่มเข้าเรดาร์</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="control-bar">
+        <button id="rankBtn" class="btn-crisis">⚡ จัดลำดับความวิกฤต</button>
+
+        <div class="sort-controls">
+          <label for="sortOrder">ทิศทางการเรียง:</label>
+          <select id="sortOrder">
+            <option value="asc">🧊 ชิลได้ → 🔥 ไฟไหม้บ้านแล้ว</option>
+            <option value="desc">🔥 ไฟไหม้บ้านแล้ว → 🧊 ชิลได้</option>
+          </select>
+          <button id="clearDoneBtn" class="btn-ghost">
+            ล้างงานที่เสร็จแล้ว
+          </button>
+        </div>
+      </section>
+
+      <main id="taskList" class="task-list"></main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
