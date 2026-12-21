@@ -5,31 +5,33 @@ const QUOTES = {
   chill: [
     "🧊 ยังชิลได้อยู่ แต่อย่าชิลจนลืมว่าอาทิตย์หน้าก็มีสอบนะ",
     "☕ เวลาเหลือเฟือ จิบกาแฟดูซีรีส์ได้สักตอน... แค่ตอนเดียวนะ!",
-    "🌱 วางแผนดีมีชัยไปกว่าครึ่ง เริ่มแตะๆ ไว้ก่อนเดี๋ยวไฟไม่ลนก้น",
+    "🌱 วางแผนดีมีชัยไปกว่าครึ่ง เริ่มแตะๆ ไว้ก่อนเดี๋ยวไฟไม่ลนก้น"
   ],
   warning: [
     "⚠️ เริ่มตึงๆ แล้วนะเพื่อน อย่าเพิ่งไถฟีดเพลิน เดี๋ยวจะหาว่าไม่เตือน",
     "💻 เปิดไฟล์งานทิ้งไว้เฉยๆ โค้ดมันไม่ได้พิมพ์เองนะจ๊ะ",
-    "⏳ นาฬิกากำลังเดิน ถ้าเริ่มตอนนี้คืนนี้ยังได้นอนเกิน 6 ชั่วโมง",
+    "⏳ นาฬิกากำลังเดิน ถ้าเริ่มตอนนี้คืนนี้ยังได้นอนเกิน 6 ชั่วโมง"
   ],
   danger: [
     "🚨 ขีดแดงแล้ว! ปิดแจ้งเตือนโซเชียลแล้วโฟกัสก่อนจะไม่ทันส่ง",
     "⚡ ระดับนี้คือจุดวัดใจ ชงกาแฟรอไว้เลย มีแววโต้รุ่งสูงมาก",
-    "🧪 บั๊กไม่ได้หายไปเองตอนเรานอน ลุกขึ้นมาแก้ก่อนอาจารย์ตรวจ!",
+    "🧪 บั๊กไม่ได้หายไปเองตอนเรานอน ลุกขึ้นมาแก้ก่อนอาจารย์ตรวจ!"
   ],
   fire: [
     "🔥 ไฟไหม้บ้านแล้ว!! วางทุกอย่างแล้วปั่นเดี๋ยวนี้ ชีวิตนี้ไม่มีคำว่าพรุ่งนี้!",
     "🚒 เรียกรถดับเพลิงก็ไม่ทันแล้ว ปั่นให้คอมไพล์ผ่านก่อน เรื่องสวยค่อยว่ากัน!",
-    "💀 เดดไลน์อยู่หน้าประตูแล้วเพื่อน คืนนี้ไม่ต้องนอน ภาวนาให้ไฟไม่ดับก็พอ!",
+    "💀 เดดไลน์อยู่หน้าประตูแล้วเพื่อน คืนนี้ไม่ต้องนอน ภาวนาให้ไฟไม่ดับก็พอ!"
   ],
-  done: ["🎉 รอดตายไปอีกหนึ่งงาน! พักสายตาแล้วไปลุยด่านต่อไปกัน"],
+  done: [
+    "🎉 รอดตายไปอีกหนึ่งงาน! พักสายตาแล้วไปลุยด่านต่อไปกัน"
+  ]
 };
 
 const DIFFICULTY_LABELS = {
   1: "ชิลๆ",
   2: "ปานกลาง",
   3: "โหด",
-  4: "นรกแตก",
+  4: "นรกแตก"
 };
 
 // ==========================================
@@ -139,7 +141,7 @@ function evaluateTask(task) {
       score: -1,
       level: "done",
       label: "✅ เสร็จแล้ว",
-      badgeClass: "badge-done",
+      badgeClass: "badge-done"
     };
   }
 
@@ -160,42 +162,20 @@ function evaluateTask(task) {
 
     const remainingWork = (100 - task.progress) / 100;
     const difficultyBonus = (task.difficulty - 1) * 8 * remainingWork;
-    score = Math.round(
-      timeUrgency * (0.4 + 0.6 * remainingWork) + difficultyBonus,
-    );
+    score = Math.round(timeUrgency * (0.4 + 0.6 * remainingWork) + difficultyBonus);
     score = Math.max(5, Math.min(100, score));
   }
 
   if (score >= 80) {
-    return {
-      score,
-      level: "fire",
-      label: "🔥 ไฟไหม้บ้านแล้ว",
-      badgeClass: "badge-fire",
-    };
+    return { score, level: "fire", label: "🔥 ไฟไหม้บ้านแล้ว", badgeClass: "badge-fire" };
   }
   if (score >= 55) {
-    return {
-      score,
-      level: "danger",
-      label: "🚨 ขีดแดงอันตราย",
-      badgeClass: "badge-danger",
-    };
+    return { score, level: "danger", label: "🚨 ขีดแดงอันตราย", badgeClass: "badge-danger" };
   }
   if (score >= 30) {
-    return {
-      score,
-      level: "warning",
-      label: "⚠️ เริ่มตึงๆ แล้วนะ",
-      badgeClass: "badge-warning",
-    };
+    return { score, level: "warning", label: "⚠️ เริ่มตึงๆ แล้วนะ", badgeClass: "badge-warning" };
   }
-  return {
-    score,
-    level: "chill",
-    label: "🧊 ชิลได้",
-    badgeClass: "badge-chill",
-  };
+  return { score, level: "chill", label: "🧊 ชิลได้", badgeClass: "badge-chill" };
 }
 
 function pickQuote(level, idStr) {
@@ -231,7 +211,8 @@ function formatCountdown(deadlineStr, isDone) {
 // ==========================================
 const taskForm = document.getElementById("taskForm");
 const taskTitleInput = document.getElementById("taskTitle");
-const taskDeadlineInput = document.getElementById("taskDeadline");
+const taskDateInput = document.getElementById("taskDate");
+const taskTimeInput = document.getElementById("taskTime");
 const taskDifficultyInput = document.getElementById("taskDifficulty");
 const taskProgressInput = document.getElementById("taskProgress");
 const progressValueSpan = document.getElementById("progressValue");
@@ -251,7 +232,7 @@ const fireCountEl = document.getElementById("fireCount");
 function renderTasks(triggerEffects = false) {
   const evaluated = tasks.map((t) => ({
     ...t,
-    eval: evaluateTask(t),
+    eval: evaluateTask(t)
   }));
 
   const sortOrder = sortOrderSelect.value;
@@ -302,8 +283,11 @@ function renderTasks(triggerEffects = false) {
       const quote = pickQuote(level, task._id);
       const deadlineText = new Date(task.deadline).toLocaleString("th-TH", {
         dateStyle: "medium",
-        timeStyle: "short",
+        timeStyle: "short"
       });
+      const [datePart, timePart] = (task.deadline || "").split("T");
+      const safeDate = datePart || "";
+      const safeTime = (timePart || "23:59").slice(0, 5);
 
       return `
         <article class="task-card level-${level}">
@@ -336,6 +320,11 @@ function renderTasks(triggerEffects = false) {
             </div>
 
             <div class="card-actions">
+              ${
+                !task.done
+                  ? `<button class="btn-edit" onclick="toggleEditDeadline('${task._id}')">🕒 แก้เวลาส่ง</button>`
+                  : ""
+              }
               <button class="btn-done" onclick="toggleDone('${task._id}')">
                 ${task.done ? "↩️ ทำใหม่" : "✅ ปั่นเสร็จแล้ว"}
               </button>
@@ -344,6 +333,12 @@ function renderTasks(triggerEffects = false) {
               </button>
             </div>
           </div>
+
+          <div id="edit-box-${task._id}" class="edit-deadline-box">
+            <input type="date" id="edit-date-${task._id}" value="${safeDate}" />
+            <input type="time" id="edit-time-${task._id}" value="${safeTime}" />
+            <button class="btn-save-time" onclick="saveDeadline('${task._id}')">💾 บันทึกเวลาใหม่</button>
+          </div>
         </article>
       `;
     })
@@ -351,18 +346,12 @@ function renderTasks(triggerEffects = false) {
 }
 
 function updateStatusBanner(pendingCount, fireCount, dangerCount) {
-  sleepBanner.classList.remove(
-    "level-chill",
-    "level-warning",
-    "level-danger",
-    "level-fire",
-  );
+  sleepBanner.classList.remove("level-chill", "level-warning", "level-danger", "level-fire");
 
   if (pendingCount === 0) {
     sleepBanner.classList.add("level-chill");
     sleepTitle.textContent = "🌙 คืนนี้นอนหลับฝันดี 8 ชั่วโมงเต็ม!";
-    sleepDesc.textContent =
-      "ไม่มีงานค้างในระบบ พักผ่อนให้เต็มที่ก่อนพายุลูกใหม่จะมา";
+    sleepDesc.textContent = "ไม่มีงานค้างในระบบ พักผ่อนให้เต็มที่ก่อนพายุลูกใหม่จะมา";
   } else if (fireCount > 0) {
     sleepBanner.classList.add("level-fire");
     sleepTitle.textContent = `🔥 คาดการณ์ชั่วโมงนอนคืนนี้: 0 - 1.5 ชั่วโมง (ภาวะวิกฤต!)`;
@@ -370,13 +359,11 @@ function updateStatusBanner(pendingCount, fireCount, dangerCount) {
   } else if (dangerCount > 0) {
     sleepBanner.classList.add("level-danger");
     sleepTitle.textContent = "⚡ คาดการณ์ชั่วโมงนอนคืนนี้: 3 - 4 ชั่วโมง";
-    sleepDesc.textContent =
-      "เริ่มเข้าสู่โซนอันตราย รีบปั่นงานขีดแดงให้จบก่อนเที่ยงคืนจะช่วยชีวิตได้";
+    sleepDesc.textContent = "เริ่มเข้าสู่โซนอันตราย รีบปั่นงานขีดแดงให้จบก่อนเที่ยงคืนจะช่วยชีวิตได้";
   } else {
     sleepBanner.classList.add("level-warning");
     sleepTitle.textContent = "☕ คาดการณ์ชั่วโมงนอนคืนนี้: 6 - 7 ชั่วโมง";
-    sleepDesc.textContent =
-      "ยังคุมสถานการณ์ได้อยู่ ทยอยเคลียร์ทีละนิดอย่าปล่อยจนไฟลนก้น";
+    sleepDesc.textContent = "ยังคุมสถานการณ์ได้อยู่ ทยอยเคลียร์ทีละนิดอย่าปล่อยจนไฟลนก้น";
   }
 }
 
@@ -389,11 +376,42 @@ function escapeHtml(text) {
 // ==========================================
 // 6. การจัดการ Action ต่างๆ (เชื่อม API)
 // ==========================================
+window.setQuickDeadline = function (daysOffset, hour, minute) {
+  const d = new Date();
+  d.setDate(d.getDate() + daysOffset);
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const dd = String(d.getDate()).padStart(2, "0");
+  const hh = String(hour).padStart(2, "0");
+  const min = String(minute).padStart(2, "0");
+
+  taskDateInput.value = `${yyyy}-${mm}-${dd}`;
+  taskTimeInput.value = `${hh}:${min}`;
+};
+
+window.toggleEditDeadline = function (id) {
+  const box = document.getElementById(`edit-box-${id}`);
+  if (box) box.classList.toggle("open");
+};
+
+window.saveDeadline = async function (id) {
+  const newDate = document.getElementById(`edit-date-${id}`).value;
+  const newTime = document.getElementById(`edit-time-${id}`).value;
+  if (!newDate || !newTime) return;
+
+  await fetch(`/api/tasks/${id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ deadline: `${newDate}T${newTime}` })
+  });
+  await fetchTasks(false);
+};
+
 window.updateProgress = async function (id, newProgress) {
   await fetch(`/api/tasks/${id}`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ progress: Number(newProgress) }),
+    body: JSON.stringify({ progress: Number(newProgress) })
   });
   await fetchTasks(false);
 };
@@ -409,8 +427,8 @@ window.toggleDone = async function (id) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       done: nextDone,
-      progress: nextDone ? 100 : task.progress,
-    }),
+      progress: nextDone ? 100 : task.progress
+    })
   });
   await fetchTasks(false);
 };
@@ -427,8 +445,11 @@ taskProgressInput.addEventListener("input", (e) => {
 taskForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   const title = taskTitleInput.value.trim();
-  const deadline = taskDeadlineInput.value;
-  if (!title || !deadline) return;
+  const dateVal = taskDateInput.value;
+  const timeVal = taskTimeInput.value;
+  if (!title || !dateVal || !timeVal) return;
+
+  const deadline = `${dateVal}T${timeVal}`;
 
   await fetch("/api/tasks", {
     method: "POST",
@@ -438,8 +459,8 @@ taskForm.addEventListener("submit", async (e) => {
       deadline,
       difficulty: Number(taskDifficultyInput.value),
       progress: Number(taskProgressInput.value),
-      done: false,
-    }),
+      done: false
+    })
   });
 
   taskForm.reset();
@@ -459,9 +480,7 @@ sortOrderSelect.addEventListener("change", () => {
 
 soundToggleBtn.addEventListener("click", () => {
   soundEnabled = !soundEnabled;
-  soundToggleBtn.textContent = soundEnabled
-    ? "🔊 เสียง: เปิด"
-    : "🔇 เสียง: ปิด";
+  soundToggleBtn.textContent = soundEnabled ? "🔊 เสียง: เปิด" : "🔇 เสียง: ปิด";
 });
 
 clearDoneBtn.addEventListener("click", async () => {
@@ -483,44 +502,42 @@ demoBtn.addEventListener("click", async () => {
       deadline: toLocalInput(now + 2.5 * 60 * 60 * 1000),
       difficulty: 4,
       progress: 15,
-      done: false,
+      done: false
     },
     {
       title: "ทำสไลด์พรีเซนต์โปรเจกต์กลุ่ม",
       deadline: toLocalInput(now + 14 * 60 * 60 * 1000),
       difficulty: 3,
       progress: 40,
-      done: false,
+      done: false
     },
     {
       title: "สรุปเลกเชอร์ฟิสิกส์วิศวกรรม",
       deadline: toLocalInput(now + 34 * 60 * 60 * 1000),
       difficulty: 2,
       progress: 50,
-      done: false,
+      done: false
     },
     {
       title: "ออกแบบหน้าเว็บโปรเจกต์เล่นๆ",
       deadline: toLocalInput(now + 100 * 60 * 60 * 1000),
       difficulty: 1,
       progress: 70,
-      done: false,
-    },
+      done: false
+    }
   ];
 
   await fetch("/api/tasks", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(sampleTasks),
+    body: JSON.stringify(sampleTasks)
   });
 
   await fetchTasks(true);
 });
 
 function setDefaultDeadline() {
-  const d = new Date(Date.now() + 24 * 60 * 60 * 1000);
-  d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
-  taskDeadlineInput.value = d.toISOString().slice(0, 16);
+  setQuickDeadline(1, 23, 59);
 }
 
 setInterval(() => {
